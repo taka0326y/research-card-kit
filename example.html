@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>【サンプル・架空】「ミツバチ時計」は広告なしで10分タイマーが無料？ 架空アプリの投稿を調べたメモ（2099-01-01）</title>
+<meta content="テンプレートの使い方を見せる架空のサンプル。実在しないアプリの投稿を、公式ページ・口コミまで調べて、確かさ別にまとめた例。" name="description"/>
+<!-- 検索に出さない設定。公開してよいと決めたときだけ外す -->
+<meta content="noindex" name="robots"/>
+<meta content="#1d3557" name="theme-color"/>
+<meta content="調べ物メモ" name="apple-mobile-web-app-title"/>
+<!-- ファビコン：1枚で完結するよう、画像をページの中に埋め込んでいる -->
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d3557'/%3E%3Cpath d='M16 22h26M16 32h20M16 42h14' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='43' cy='41' r='9' fill='none' stroke='%23f4a259' stroke-width='4'/%3E%3Cpath d='M49.5 47.5L55 53' stroke='%23f4a259' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" rel="icon"/>
+<!-- ホーム画面用アイコン（iPhone は PNG が必要）。同じフォルダに置く -->
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<style>
+/* ===== 色はここだけ変えれば全体が変わります ===== */
+:root{
+  --g:#1d3557;      /* メインの色（上の帯・見出しの線・丸番号） */
+  --gl:#e8eef6;     /* メインの薄い色（表の見出し・タグ） */
+  --ink:#1c2433;    /* 本文 */
+  --mute:#5b6677;   /* 補足の文字 */
+  --line:#d9e2ee;   /* 罫線 */
+  --bg:#f4f8fc;     /* 背景 */
+  --link:#1546a0;
+  --warn:#fff4d6; --warnb:#e9c46a;
+  --red:#fdeaea;  --redb:#e07a7a;
+  --ok:#e6f6f1;   --okb:#8fd3bf;
+}
+*{box-sizing:border-box}
+svg,svg *{box-sizing:content-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;   /* 古いブラウザ用。必ず dvh より先に書く */
+  min-height:100dvh;
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+  font-size:16px;line-height:1.85;
+  /* 日本語の改行：BudouX の  と組み合わせる */
+  word-break:keep-all;overflow-wrap:anywhere;line-break:strict;
+}
+header.top{background:var(--g);color:#fff;padding:32px 0 28px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top p{margin:.3em 0;opacity:.92;font-size:.92rem}
+h1{font-size:1.5rem;line-height:1.45;margin:.4em 0;text-wrap:balance}
+h2{font-size:1.3rem;line-height:1.5;margin:2.6em 0 .7em;padding-bottom:.3em;border-bottom:3px solid var(--g);text-wrap:balance}
+h3{font-size:1.1rem;line-height:1.5;margin:1.8em 0 .6em;text-wrap:balance}
+h4{font-size:1.02rem;line-height:1.55;margin:.5em 0;text-wrap:balance}
+p{margin:.8em 0}
+a{color:var(--link);text-decoration:underline;text-underline-offset:2px}
+
+/* 先に結論 */
+.key{background:#fff;border:1px solid var(--line);border-left:6px solid var(--g);border-radius:14px;padding:16px 18px;margin:20px 0}
+.key-label{display:block;font-size:.82rem;font-weight:700;letter-spacing:.06em;color:var(--g);margin:0 0 .5em}
+.key ol{margin:.2em 0 0;padding-left:1.3em}
+.key li{margin:.5em 0}
+
+/* 目次 */
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:20px 0}
+nav.toc ol{margin:.4em 0;padding-left:1.4em}
+
+/* 箱 */
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0}
+.box.warn{background:var(--warn);border-color:var(--warnb)}
+.box.danger{background:var(--red);border-color:var(--redb)}
+.box.good{background:var(--ok);border-color:var(--okb)}
+.box h3,.box h4{margin-top:.2em}
+.box ul,.box ol,.card ul{margin:.5em 0;padding-left:1.4em}
+.box li,.card li{margin:.4em 0}
+
+/* 事例カード */
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.82rem;color:var(--mute)}
+.who{font-weight:700}
+.why{font-size:.88rem;color:var(--mute);margin:.5em 0}
+.ja{font-size:.92rem;color:var(--mute)}
+blockquote{margin:.8em 0;padding:8px 14px;border-left:4px solid var(--line);background:#fafbfd;color:#34454a}
+blockquote p{margin:.3em 0}
+
+/* バッジ（ぜんぶ単色の丸いラベル） */
+.badge{display:inline-block;font-weight:700;padding:1px 10px;border-radius:99px;font-size:.78rem;white-space:nowrap;line-height:1.7}
+.badge.ok{background:#d7f0e4;color:#14694a}        /* 確認済み */
+.badge.part{background:#fff0c9;color:#7a5600}      /* 一部未確認 */
+.badge.rumor{background:#fde0e0;color:#8f2b2b}     /* 噂だけ */
+.badge.official{background:#dff0fb;color:#0b5d8a}  /* 公式・無料など */
+.badge.paid{background:#f3e3f7;color:#6b2a7e}      /* 有料など */
+.badge.care{background:#ffe3cf;color:#8a3b0a}      /* 注意（亡くなった方・未成年・進行中の事件など） */
+.badge.unopened{background:#e8ebf0;color:#3d4757}  /* 開いていない */
+.legend{display:grid;gap:10px;margin:.6em 0}
+.legend p{margin:0}
+
+/* リンクボタン */
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:.8em 0 .2em}
+.btn{display:inline-block;padding:6px 14px;border:1px solid var(--g);border-radius:99px;text-decoration:none;color:var(--g);font-size:.88rem;background:#fff}
+.btn.unopened{border-style:dashed;color:var(--mute);border-color:#9aa4b2}
+
+/* 表 */
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:.92rem;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--gl);font-size:.86rem}
+td:first-child,th:first-child{min-width:7.5em;overflow-wrap:normal}
+.tablewrap table{min-width:540px}
+.chk td:nth-child(2){white-space:nowrap}   /* 判定バッジを折り返さない */
+@media (max-width:640px){
+  .tablewrap table{min-width:0}
+  td:first-child,th:first-child{min-width:0}
+  th,td{padding:8px 6px}
+}
+
+/* 手順 */
+ol.steps{list-style:none;counter-reset:s;padding:0}
+ol.steps>li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 58px;margin:14px 0;position:relative}
+ol.steps>li::before{content:counter(s);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.steps>li>strong{display:block;margin-bottom:.3em}
+.ask{background:#fffdf6;border:1px dashed var(--warnb);border-radius:10px;padding:10px 14px;margin:.8em 0}
+.ask b{display:block;font-size:.82rem;color:#7a5600}
+code{background:#e9eef4;padding:1px 5px;border-radius:5px;font-size:.88em;word-break:break-all}
+pre{background:#1f2430;color:#e8ecf2;padding:14px 16px;border-radius:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:.84rem;line-height:1.6;margin:.8em 0;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+pre code{background:none;padding:0;color:inherit;word-break:normal}
+
+/* その他 */
+.verdict{font-size:1.05rem;font-weight:700}
+mark.ph{background:#fff3b0;color:inherit;padding:0 2px;border-radius:3px}   /* 書き換え忘れの目印。仕上げに外す */
+header.top mark.ph{color:#1c2433}
+.sample-note{background:#fff3b0;color:#4a3b00;border-radius:10px;padding:10px 14px;margin:16px 0;font-size:.9rem}
+footer{margin:3.2em 0 2.4em;color:var(--mute);font-size:.85rem}
+@media (min-width:700px){body{font-size:17px}h1{font-size:1.85rem}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<p>【架空の<wbr>サンプル】SNSで<wbr>見かけた<wbr>話の<wbr>調査メモ ・ <span style="white-space:nowrap">2099-01-01</span><wbr>（日本時間）</p>
+<h1>「ミツバチ時計」は<wbr>広告なしで<wbr>10分タイマーが<wbr>無料？<wbr> 架空<wbr>アプリの<wbr>投稿を<wbr>公式ページ・口コミまで<wbr>調べた<wbr>メモ<wbr>（サンプル）</h1>
+<p>実在しない<wbr>架空の<wbr>アプリを<wbr>題材に、<wbr>この<wbr>テンプレートの<wbr>使い方を<wbr>見せる<wbr>ための<wbr>ページです。<wbr>人物・数字・URLは<wbr>すべて<wbr>作り話です。</p>
+</div></header>
+<main class="wrap">
+<p class="sample-note"><b>【サンプル】</b><wbr>この<wbr>ページの<wbr>内容は<wbr>すべて<wbr>架空です。<wbr>形<wbr>（要約・<wbr>確かさ・<wbr>事例カード・手順）の<wbr>見本と<wbr>して<wbr>読んでください。</p>
+<div class="key"><span class="key-label">先に<wbr>結論<wbr>（3行）</span>
+<ol>
+<li><b>架空の<wbr>アプリ<wbr>「ミツバチ時計」</b><wbr>には、<wbr>公式ページに<wbr>「広告なし・10分タイマー無料」と<wbr>書いてある<wbr>（<b>確認済み</b>）。</li>
+<li>投稿の<b>「ずっと<wbr>全部<wbr>無料」は<wbr>言い過ぎ</b>。<wbr>公式ページには、<wbr>グラフ機能は<wbr>有料と<wbr>書いてある。</li>
+<li>試すなら、<wbr>まず<wbr>無料の<wbr>範囲で<wbr>1週間。<b>有料の<wbr>値段が<wbr>変わるかどうかは<wbr>未発表</b>。</li>
+</ol></div>
+<nav class="toc"><b>目次</b><ol>
+<li><a href="#source">元の<wbr>話<wbr>（出どころ）</a></li>
+<li><a href="#summary">要約</a></li>
+<li><a href="#check">確かさ：確認済みと<wbr>噂を<wbr>分ける</a></li>
+<li><a href="#cases">事例カード 4件</a></li>
+<li><a href="#steps">手順</a></li>
+<li><a href="#trap">つまずきポイント</a></li>
+<li><a href="#unknown">調べきれなかった<wbr>こと・未確認の<wbr>点</a></li>
+</ol></nav>
+<h2 id="source">1. 元の<wbr>話<wbr>（出どころ）</h2>
+<div class="card">
+<div class="meta"><span class="who">サンプル花子<wbr>（@sample_hanako）</span><span>2099-01-01 09:00<wbr>（日本時間）</span><span>英語・画像1枚つき<wbr>（すべて<wbr>架空）</span></div>
+<blockquote><p>Just found Hachi Clock, a 10-minute focus timer. No ads, free forever. Everyone should try it before it gets popular!</p></blockquote>
+<p class="ja">訳：ミツバチ時計と<wbr>いう<wbr>10分の<wbr>集中タイマーを<wbr>見つけた。<wbr>広告なし、<wbr>ずっと<wbr>無料。<wbr>人気が<wbr>出る<wbr>前に<wbr>みんな<wbr>試してほしい！</p>
+<p class="why">数字<wbr>（サンプル）<wbr>：いいね 123 ・ 表示 4,567。<wbr>2099-01-01 18:00<wbr>（日本時間）に<wbr>取得。<wbr>出どころ<wbr>：架空の<wbr>投稿画面。</p>
+<div class="links"><a class="btn" href="https://example.com/posts/1">元の<wbr>投稿を<wbr>開く</a></div>
+</div>
+<h2 id="summary">2. 要約</h2>
+<div class="tablewrap"><table>
+<tr><th>項目</th><th>わかった<wbr>こと</th><th>出どころ</th></tr>
+<tr><td>誰が</td><td>架空の<wbr>会社<wbr>「ミツバチ工房」が<wbr>作っている<wbr>アプリ。</td><td><a href="https://example.com/hachi-clock">公式ページ<wbr>（架空）</a></td></tr>
+<tr><td>何が<wbr>できる</td><td>10分の<wbr>タイマー。<wbr>終わると<wbr>音が<wbr>鳴る。<wbr>広告は<wbr>出ない。</td><td>同上</td></tr>
+<tr><td>お金</td><td>タイマーは<wbr>無料。<b>グラフ機能は<wbr>月300円</b><wbr>（架空の<wbr>金額）。</td><td><a href="https://example.com/hachi-clock/price">料金ページ<wbr>（架空）</a></td></tr>
+<tr><td>対応</td><td>スマホ<wbr>（iPhone・Android）。<wbr>パソコン版は<b>公開されていない</b>。</td><td>公式ページ<wbr>（書いていない<wbr>ことを<wbr>確認）</td></tr>
+<tr><td>値上げの<wbr>予定</td><td><b>不明</b>。<wbr>どこにも<wbr>書いていない。</td><td>公式ページ・口コミを<wbr>確認</td></tr>
+</table></div>
+<h2 id="check">3. 確かさ：確認済みと<wbr>噂を<wbr>分ける</h2>
+<p>バッジは、<b>自分が<wbr>どこまで<wbr>開いて<wbr>確かめたか</b><wbr>で<wbr>付けます。<wbr>発言の<wbr>「もっと<wbr>もらしさ」では<wbr>付けません。</p>
+<div class="box legend">
+<p><span class="badge ok">確認済み</span> 原文・公式ページ・実物を、<wbr>自分で<wbr>開いて<wbr>確かめた。</p>
+<p><span class="badge part">一部未確認</span> 本文は<wbr>読んだが、<wbr>画像・リンク先・<wbr>原文の<wbr>どれかを<wbr>開いていない。<wbr>または<wbr>一部しか<wbr>確かめられない。</p>
+<p><span class="badge rumor">噂だけ</span> 言っている<wbr>人は<wbr>いるが、<wbr>確かめる<wbr>材料が<wbr>見つからない。</p>
+</div>
+<div class="tablewrap"><table class="chk">
+<tr><th>話</th><th>判定</th><th>理由</th></tr>
+<tr><td>広告が<wbr>出ない</td><td><span class="badge ok">確認済み</span></td><td>公式ページに<wbr>「広告なし」と<wbr>書いてある。<wbr>画面写真でも<wbr>広告は<wbr>無かった。</td></tr>
+<tr><td>10分タイマーは<wbr>無料</td><td><span class="badge ok">確認済み</span></td><td>料金ページの<wbr>無料プランに<wbr>入っている。</td></tr>
+<tr><td>ずっと<wbr>全部<wbr>無料</td><td><span class="badge part">一部未確認</span></td><td>タイマーは<wbr>無料だが、<wbr>グラフ機能は<wbr>月300円<wbr>（架空）。<wbr>「ずっと」か<wbr>どうかは<wbr>約束が<wbr>書かれていない。</td></tr>
+<tr><td>もう<wbr>すぐ<wbr>有名に<wbr>なる</td><td><span class="badge rumor">噂だけ</span></td><td>利用者数の<wbr>公表が<wbr>見当たらない。<wbr>投稿者の<wbr>期待。</td></tr>
+</table></div>
+<h2 id="cases">4. 事例カード 4件</h2>
+<p>架空の<wbr>投稿サイトと<wbr>レビューサイトで<wbr>集めた<wbr>（すべて<wbr>作り話）。<b>「値上げされた」と<wbr>いう<wbr>報告は<wbr>1件も<wbr>見つからなかった。</b></p>
+<div class="card">
+<div class="meta"><span class="badge ok">確認済み</span><span class="badge official">公式</span><span class="who">ミツバチ工房<wbr>（@hachi_kobo）</span><span>01-01 08:00</span></div>
+<h4>公式の<wbr>紹介文：広告なしと<wbr>明記</h4>
+<blockquote><p>Hachi Clock has no ads. The 10-minute timer is free. Charts are part of the paid plan.</p></blockquote>
+<p class="ja">訳：ミツバチ時計に<wbr>広告は<wbr>ありません。<wbr>10分タイマーは<wbr>無料です。<wbr>グラフは<wbr>有料プランに<wbr>含まれます。</p>
+<p class="why">理由：公式ページを<wbr>自分で<wbr>開き、<wbr>文面と<wbr>料金表が<wbr>一致するのを<wbr>確認した。</p>
+<div class="links"><a class="btn" href="https://example.com/hachi-clock">公式ページ</a></div>
+</div>
+<div class="card">
+<div class="meta"><span class="badge part">一部未確認</span><span class="badge unopened">開いていない</span><span class="who">サンプル次郎<wbr>（@sample_jiro）</span><span>01-01 12:30</span></div>
+<h4>使ってみた<wbr>感想：集中<wbr>できた、と<wbr>書いている</h4>
+<blockquote><p>Used Hachi Clock for a week. I finished my reading list. The sound is a bit loud though. Details in my blog.</p></blockquote>
+<p class="ja">訳：ミツバチ時計を<wbr>1週間<wbr>使った。<wbr>読みたい<wbr>本を<wbr>読み終えた。<wbr>音は<wbr>少し<wbr>大きいけど。<wbr>くわしくは<wbr>ブログに。</p>
+<p class="why">理由：投稿の<wbr>本文だけ<wbr>読んだ。<wbr>ブログの<wbr>リンク先は<wbr>開いていない。</p>
+<div class="links"><a class="btn" href="https://example.com/posts/2">投稿</a><a class="btn unopened" href="https://example.com/blog/hachi">ブログ<wbr>（開いていない）</a></div>
+</div>
+<div class="card">
+<div class="meta"><span class="badge part">一部未確認</span><span class="who">レビューサイト<wbr>（架空）</span><span>01-01 15:10</span></div>
+<h4>星4.2：<wbr>「音を<wbr>小さく<wbr>できない」と<wbr>いう<wbr>不満</h4>
+<blockquote><p>Great timer. Please add a volume slider.</p></blockquote>
+<p class="ja">訳：いい<wbr>タイマー。<wbr>音量スライダーを<wbr>つけて<wbr>ほしい。</p>
+<p class="why">理由：レビューの<wbr>本文は<wbr>読んだ。<wbr>星の<wbr>数<wbr>（4.2）は<wbr>サイトの<wbr>表示で、<wbr>集計方法は<wbr>不明。</p>
+<div class="links"><a class="btn" href="https://example.com/reviews/hachi">レビュー</a></div>
+</div>
+<div class="card">
+<div class="meta"><span class="badge rumor">噂だけ</span><span class="who">サンプル三郎<wbr>（@sample_saburo）</span><span>01-01 17:45</span></div>
+<h4>「来月から<wbr>全部<wbr>有料に<wbr>なるらしい」</h4>
+<p>投稿者は<wbr>「知り合いから<wbr>聞いた」と<wbr>書いているだけで、<wbr>元の<wbr>発表や<wbr>画面写真は<wbr>付いていない。</p>
+<p class="why">理由：公式ページ・料金ページに<wbr>値上げの<wbr>記載が<wbr>ない。<wbr>投稿に<wbr>根拠の<wbr>リンクも<wbr>ない。</p>
+</div>
+<h2 id="steps">5. 手順</h2>
+<p>この<wbr>メモでは、<wbr>架空<wbr>アプリを<b>入れて<wbr>確かめてはいません</b><wbr>（実在しないため）。<wbr>ここは、<wbr>読む<wbr>人が<wbr>試すときの<wbr>順番の<wbr>見本です。</p>
+<ol class="steps">
+<li><strong>公式ページを<wbr>開く</strong>
+<p>投稿の<wbr>リンクではなく、<wbr>公式ページの<wbr>URLを<wbr>自分で<wbr>開く。<b>短縮URLからは<wbr>入らない</b>。</p></li>
+<li><strong>無料の<wbr>範囲で<wbr>1週間<wbr>使う</strong>
+<p>AI に<wbr>使い方の<wbr>記録を<wbr>手伝って<wbr>もらうなら、<wbr>こう<wbr>頼むと<wbr>早い<wbr>：</p>
+<pre><code>10分タイマーを使った日と回数を、毎晩1行ずつ記録する表を作って。
+1週間後に、いちばん集中できた時間帯を教えて。
+個人の名前や連絡先は表に入れないで。</code></pre></li>
+<li><strong>グラフ機能は、<wbr>1週間たってから<wbr>決める</strong>
+<div class="ask"><b>支払い<wbr>画面で<wbr>聞かれたら<wbr>（例）</b><wbr>無料の<wbr>体験期間が<wbr>あるか、<wbr>解約は<wbr>いつでも<wbr>できるかを、<wbr>先に<wbr>画面で<wbr>確かめる。</div></li>
+</ol>
+<h2 id="trap">6. つまずきポイント</h2>
+<div class="box danger"><h4>「ずっと<wbr>全部<wbr>無料」と<wbr>信じて、<wbr>データを<wbr>ためこむ</h4><p>グラフ機能は<wbr>有料。<wbr>無料の<wbr>うちに<wbr>書き出せるか、<wbr>先に<wbr>確認する。</p></div>
+<div class="box warn"><h4>投稿の<wbr>リンクから<wbr>入ってしまう</h4><p>よく<wbr>似た<wbr>名前の<wbr>別アプリが<wbr>ある<wbr>可能性が<wbr>ある。<wbr>公式ページから<wbr>入る。</p></div>
+<div class="box good"><h4>結論<wbr>：無料の<wbr>範囲で<wbr>試す価値あり</h4><p>お金は<wbr>かからず、<wbr>合わなければ<wbr>消すだけで<wbr>済むため。</p></div>
+<h2 id="unknown">7. <wbr>調べきれなかった<wbr>こと・未確認の<wbr>点</h2>
+<ul>
+<li>事例2の<wbr>ブログは<wbr>開いていない。<wbr>1週間の<wbr>使い方の<wbr>中身は<wbr>未確認。</li>
+<li>グラフ機能の<wbr>値段が<wbr>将来変わるかは<b>不明</b><wbr>（どこにも<wbr>公開されていない）。</li>
+<li>パソコン版の<wbr>予定は<b>不明</b>。</li>
+<li>星4.2の<wbr>集計方法は、<wbr>レビューサイトに<wbr>説明が<wbr>見当たらなかった。</li>
+</ul>
+<div class="box">
+<p class="verdict">全体の<wbr>確かさ：<span class="badge part">一部未確認</span></p>
+<p>機能と<wbr>料金は<wbr>公式ページで<wbr>確認できたが、<wbr>「ずっと<wbr>無料」<wbr>「来月から<wbr>有料」は<wbr>確かめられないため。</p>
+</div>
+<footer>
+<p>調べた<wbr>日：2099-01-01<wbr>（日本時間）。<wbr>数字は<wbr>同日の<wbr>夕方に<wbr>取得した<wbr>架空の<wbr>もの。<br/>
+動いた<wbr> Bot・ツール：<wbr>（サンプルの<wbr>ため無し）。<wbr>かかった<wbr>費用：0円<wbr>（架空）。</p>
+</footer>
+</main>
+</body>
+</html>

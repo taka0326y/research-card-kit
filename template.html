@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【サンプル】調べ物メモのタイトル（何を調べて何が分かったか・YYYY-MM-DD）</title>
+<meta name="description" content="【サンプル】調べ物メモの雛形。要約・確かさ・事例カード・手順を、スマホで読みやすい1枚のHTMLにまとめる。">
+<!-- 検索に出さない設定。公開してよいと決めたときだけ外す -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d3557">
+<meta name="apple-mobile-web-app-title" content="調べ物メモ">
+<!-- ファビコン：1枚で完結するよう、画像をページの中に埋め込んでいる -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d3557'/%3E%3Cpath d='M16 22h26M16 32h20M16 42h14' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='43' cy='41' r='9' fill='none' stroke='%23f4a259' stroke-width='4'/%3E%3Cpath d='M49.5 47.5L55 53' stroke='%23f4a259' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- ホーム画面用アイコン（iPhone は PNG が必要）。同じフォルダに置く -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* ===== 色はここだけ変えれば全体が変わります ===== */
+:root{
+  --g:#1d3557;      /* メインの色（上の帯・見出しの線・丸番号） */
+  --gl:#e8eef6;     /* メインの薄い色（表の見出し・タグ） */
+  --ink:#1c2433;    /* 本文 */
+  --mute:#5b6677;   /* 補足の文字 */
+  --line:#d9e2ee;   /* 罫線 */
+  --bg:#f4f8fc;     /* 背景 */
+  --link:#1546a0;
+  --warn:#fff4d6; --warnb:#e9c46a;
+  --red:#fdeaea;  --redb:#e07a7a;
+  --ok:#e6f6f1;   --okb:#8fd3bf;
+}
+*{box-sizing:border-box}
+svg,svg *{box-sizing:content-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;   /* 古いブラウザ用。必ず dvh より先に書く */
+  min-height:100dvh;
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+  font-size:16px;line-height:1.85;
+  /* 日本語の改行：BudouX の <wbr> と組み合わせる */
+  word-break:keep-all;overflow-wrap:anywhere;line-break:strict;
+}
+header.top{background:var(--g);color:#fff;padding:32px 0 28px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top p{margin:.3em 0;opacity:.92;font-size:.92rem}
+h1{font-size:1.5rem;line-height:1.45;margin:.4em 0;text-wrap:balance}
+h2{font-size:1.3rem;line-height:1.5;margin:2.6em 0 .7em;padding-bottom:.3em;border-bottom:3px solid var(--g);text-wrap:balance}
+h3{font-size:1.1rem;line-height:1.5;margin:1.8em 0 .6em;text-wrap:balance}
+h4{font-size:1.02rem;line-height:1.55;margin:.5em 0;text-wrap:balance}
+p{margin:.8em 0}
+a{color:var(--link);text-decoration:underline;text-underline-offset:2px}
+
+/* 先に結論 */
+.key{background:#fff;border:1px solid var(--line);border-left:6px solid var(--g);border-radius:14px;padding:16px 18px;margin:20px 0}
+.key-label{display:block;font-size:.82rem;font-weight:700;letter-spacing:.06em;color:var(--g);margin:0 0 .5em}
+.key ol{margin:.2em 0 0;padding-left:1.3em}
+.key li{margin:.5em 0}
+
+/* 目次 */
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:20px 0}
+nav.toc ol{margin:.4em 0;padding-left:1.4em}
+
+/* 箱 */
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0}
+.box.warn{background:var(--warn);border-color:var(--warnb)}
+.box.danger{background:var(--red);border-color:var(--redb)}
+.box.good{background:var(--ok);border-color:var(--okb)}
+.box h3,.box h4{margin-top:.2em}
+.box ul,.box ol,.card ul{margin:.5em 0;padding-left:1.4em}
+.box li,.card li{margin:.4em 0}
+
+/* 事例カード */
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.82rem;color:var(--mute)}
+.who{font-weight:700}
+.why{font-size:.88rem;color:var(--mute);margin:.5em 0}
+.ja{font-size:.92rem;color:var(--mute)}
+blockquote{margin:.8em 0;padding:8px 14px;border-left:4px solid var(--line);background:#fafbfd;color:#34454a}
+blockquote p{margin:.3em 0}
+
+/* バッジ（ぜんぶ単色の丸いラベル） */
+.badge{display:inline-block;font-weight:700;padding:1px 10px;border-radius:99px;font-size:.78rem;white-space:nowrap;line-height:1.7}
+.badge.ok{background:#d7f0e4;color:#14694a}        /* 確認済み */
+.badge.part{background:#fff0c9;color:#7a5600}      /* 一部未確認 */
+.badge.rumor{background:#fde0e0;color:#8f2b2b}     /* 噂だけ */
+.badge.official{background:#dff0fb;color:#0b5d8a}  /* 公式・無料など */
+.badge.paid{background:#f3e3f7;color:#6b2a7e}      /* 有料など */
+.badge.care{background:#ffe3cf;color:#8a3b0a}      /* 注意（亡くなった方・未成年・進行中の事件など） */
+.badge.unopened{background:#e8ebf0;color:#3d4757}  /* 開いていない */
+.legend{display:grid;gap:10px;margin:.6em 0}
+.legend p{margin:0}
+
+/* リンクボタン */
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:.8em 0 .2em}
+.btn{display:inline-block;padding:6px 14px;border:1px solid var(--g);border-radius:99px;text-decoration:none;color:var(--g);font-size:.88rem;background:#fff}
+.btn.unopened{border-style:dashed;color:var(--mute);border-color:#9aa4b2}
+
+/* 表 */
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:.92rem;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--gl);font-size:.86rem}
+td:first-child,th:first-child{min-width:7.5em;overflow-wrap:normal}
+.tablewrap table{min-width:540px}
+.chk td:nth-child(2){white-space:nowrap}   /* 判定バッジを折り返さない */
+@media (max-width:640px){
+  .tablewrap table{min-width:0}
+  td:first-child,th:first-child{min-width:0}
+  th,td{padding:8px 6px}
+}
+
+/* 手順 */
+ol.steps{list-style:none;counter-reset:s;padding:0}
+ol.steps>li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 58px;margin:14px 0;position:relative}
+ol.steps>li::before{content:counter(s);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.steps>li>strong{display:block;margin-bottom:.3em}
+.ask{background:#fffdf6;border:1px dashed var(--warnb);border-radius:10px;padding:10px 14px;margin:.8em 0}
+.ask b{display:block;font-size:.82rem;color:#7a5600}
+code{background:#e9eef4;padding:1px 5px;border-radius:5px;font-size:.88em;word-break:break-all}
+pre{background:#1f2430;color:#e8ecf2;padding:14px 16px;border-radius:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:.84rem;line-height:1.6;margin:.8em 0;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+pre code{background:none;padding:0;color:inherit;word-break:normal}
+
+/* その他 */
+.verdict{font-size:1.05rem;font-weight:700}
+mark.ph{background:#fff3b0;color:inherit;padding:0 2px;border-radius:3px}   /* 書き換え忘れの目印。仕上げに外す */
+header.top mark.ph{color:#1c2433}
+.sample-note{background:#fff3b0;color:#4a3b00;border-radius:10px;padding:10px 14px;margin:16px 0;font-size:.9rem}
+footer{margin:3.2em 0 2.4em;color:var(--mute);font-size:.85rem}
+@media (min-width:700px){body{font-size:17px}h1{font-size:1.85rem}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<!-- ▼ 1行目：何のメモか・日付。日付は日本時間で書く -->
+<p><mark class="ph">〔メモの種類〕</mark> ・ <span style="white-space:nowrap"><mark class="ph">YYYY-MM-DD</mark></span>（日本時間）</p>
+<!-- ▼ タイトル：1つの問いに答える形。長くてよい -->
+<h1><mark class="ph">〔ここにタイトル：何を調べて、何が分かったか〕</mark></h1>
+<!-- ▼ 補足：調べた範囲を1〜2行で -->
+<p><mark class="ph">〔ここに調べた範囲：どこまで開いて確かめたか〕</mark></p>
+</div></header>
+
+<main class="wrap">
+
+<!-- ▼ サンプル表示。仕上げに、この箱ごと消す -->
+<p class="sample-note"><b>【サンプル】</b>これは雛形です。黄色い <mark class="ph">〔〕</mark> の所を書き換え、コメント（&lt;!-- --&gt;）と、この黄色い箱は消してください。</p>
+
+<!-- ▼ 先に結論（3行）。読む人はまずここだけ読む -->
+<div class="key"><span class="key-label">先に結論（3行）</span>
+<ol>
+<li><mark class="ph">〔結論1：いちばん大事なこと。<b>強調したい所</b>は太字に〕</mark></li>
+<li><mark class="ph">〔結論2：言い過ぎ・誤解があれば、ここで正す〕</mark></li>
+<li><mark class="ph">〔結論3：読む人がどう動けばよいか。分かっていないことも書く〕</mark></li>
+</ol></div>
+
+<!-- ▼ 目次。章を増やしたら、ここにも足す -->
+<nav class="toc"><b>目次</b><ol>
+<li><a href="#source">元の話（出どころ）</a></li>
+<li><a href="#summary">要約</a></li>
+<li><a href="#check">確かさ：確認済みと噂を分ける</a></li>
+<li><a href="#cases">事例カード</a></li>
+<li><a href="#steps">手順</a></li>
+<li><a href="#trap">つまずきポイント</a></li>
+<li><a href="#unknown">調べきれなかったこと・未確認の点</a></li>
+</ol></nav>
+
+<!-- ================= 1. 元の話（出どころ） ================= -->
+<h2 id="source">1. 元の話（出どころ）</h2>
+<div class="card">
+<div class="meta"><span class="who"><mark class="ph">〔書いた人の名前〕</mark></span><span><mark class="ph">YYYY-MM-DD HH:MM</mark>（日本時間）</span><span><mark class="ph">〔言語・形式〕</mark></span></div>
+<!-- 引用は一字一句そのまま。足したり直したりしない。省略は … で示す -->
+<blockquote><p><mark class="ph">〔原文をそのまま貼る〕</mark></p></blockquote>
+<!-- 原文が日本語以外のときは必ず和訳を付ける。日本語なら、この行は消す -->
+<p class="ja">訳：<mark class="ph">〔原文の和訳。分かりにくい言葉には「※」で一言そえる〕</mark></p>
+<p class="why">数字は<mark class="ph">YYYY-MM-DD HH:MM</mark>（日本時間）に取得。出どころ：<mark class="ph">〔数字の出どころ〕</mark></p>
+<div class="links"><a class="btn" href="https://example.com/"><mark class="ph">原文を開く</mark></a></div>
+</div>
+
+<!-- ================= 2. 要約 ================= -->
+<h2 id="summary">2. 要約</h2>
+<!-- 表は「項目／わかったこと／出どころ」の3列。行は自由に増減する -->
+<div class="tablewrap"><table>
+<tr><th>項目</th><th>わかったこと</th><th>出どころ</th></tr>
+<tr><td>誰が</td><td><mark class="ph">〔〕</mark></td><td><a href="https://example.com/">出どころ</a></td></tr>
+<tr><td>いつ</td><td><mark class="ph">〔〕</mark></td><td>同上</td></tr>
+<tr><td>何が</td><td><mark class="ph">〔〕</mark></td><td><a href="https://example.com/">出どころ</a></td></tr>
+<tr><td>分かっていないこと</td><td><b>公開されていない</b>・<b>不明</b>と書く。推測で埋めない。</td><td>書いていないことを確認</td></tr>
+</table></div>
+
+<!-- ================= 3. 確かさ ================= -->
+<h2 id="check">3. 確かさ：確認済みと噂を分ける</h2>
+<p>バッジは、<b>自分がどこまで開いて確かめたか</b>で付けます。発言の「もっともらしさ」では付けません。</p>
+<!-- ▼ 凡例（この3つは固定。足りないときだけ増やす） -->
+<div class="box legend">
+<p><span class="badge ok">確認済み</span> 原文・公式ページ・実物を、自分で開いて確かめた。</p>
+<p><span class="badge part">一部未確認</span> 本文は読んだが、画像・リンク先・原文のどれかを開いていない。または一部しか確かめられない。</p>
+<p><span class="badge rumor">噂だけ</span> 言っている人はいるが、確かめる材料が見つからない。</p>
+</div>
+<!-- ▼ 判定表。「話」ごとに1行。理由には、何を開いて確かめたかを書く -->
+<div class="tablewrap"><table class="chk">
+<tr><th>話</th><th>判定</th><th>理由</th></tr>
+<tr><td><mark class="ph">〔確かめたい話1〕</mark></td><td><span class="badge ok">確認済み</span></td><td><mark class="ph">〔どのページのどの部分を確認したか〕</mark></td></tr>
+<tr><td><mark class="ph">〔確かめたい話2〕</mark></td><td><span class="badge part">一部未確認</span></td><td><mark class="ph">〔確かめた所と、確かめていない所〕</mark></td></tr>
+<tr><td><mark class="ph">〔確かめたい話3〕</mark></td><td><span class="badge rumor">噂だけ</span></td><td><mark class="ph">〔なぜ確かめられないか〕</mark></td></tr>
+</table></div>
+
+<!-- ================= 4. 事例カード ================= -->
+<h2 id="cases">4. 事例カード <mark class="ph">N件</mark></h2>
+<p><mark class="ph">〔どこで、いつまでに、どうやって集めたか。見つからなかったものも書く（例：「合格した」という報告は1件も見つからなかった）〕</mark></p>
+
+<!-- ▼ カード1：標準の形。カード1枚＝1つの話。コピーして増やす -->
+<div class="card">
+<div class="meta"><span class="badge ok">確認済み</span><span class="who"><mark class="ph">〔名前・媒体〕</mark></span><span><mark class="ph">MM-DD HH:MM</mark></span></div>
+<h4><mark class="ph">〔この事例の要点を1行で〕</mark></h4>
+<blockquote><p><mark class="ph">〔原文をそのまま〕</mark></p></blockquote>
+<p class="ja">訳：<mark class="ph">〔和訳〕</mark></p>
+<p class="why">理由：<mark class="ph">〔この確かさにした理由。何を開いたか〕</mark></p>
+<div class="links"><a class="btn" href="https://example.com/"><mark class="ph">出典</mark></a></div>
+</div>
+
+<!-- ▼ カード2：リンク先や画像を開いていないとき。バッジ・理由・ボタンの3か所に「開いていない」を書く -->
+<div class="card">
+<div class="meta"><span class="badge part">一部未確認</span><span class="badge unopened">開いていない</span><span class="who"><mark class="ph">〔名前・媒体〕</mark></span></div>
+<h4><mark class="ph">〔要点〕</mark></h4>
+<blockquote><p><mark class="ph">〔本文をそのまま〕</mark></p></blockquote>
+<p class="why">理由：投稿の本文だけ読んだ。<mark class="ph">〔画像／リンク先／動画〕</mark>は開いていない。</p>
+<div class="links"><a class="btn" href="https://example.com/">投稿</a><a class="btn unopened" href="https://example.com/">リンク先（開いていない）</a></div>
+</div>
+
+<!-- ▼ カード3：噂。「噂」と事実を混ぜない -->
+<div class="card">
+<div class="meta"><span class="badge rumor">噂だけ</span><span class="who"><mark class="ph">〔名前・媒体〕</mark></span></div>
+<h4><mark class="ph">〔要点〕</mark></h4>
+<p><mark class="ph">〔何と言われているか。自分の言葉で言い換えるときは、引用と分けて書く〕</mark></p>
+<p class="why">理由：<mark class="ph">〔確かめる材料が無い理由〕</mark></p>
+</div>
+
+<!-- ▼ カード4：注意を付ける場合（亡くなった方・未成年・自死・進行中の事件の当事者が話の中心のとき） -->
+<div class="card">
+<div class="meta"><span class="badge care">注意</span><span class="badge part">一部未確認</span></div>
+<h4><mark class="ph">〔要点。個人を特定する書き方は避ける〕</mark></h4>
+<p class="why">注意の理由：<mark class="ph">〔例：進行中の事件で、当事者の名前は伏せた〕</mark></p>
+</div>
+<!-- ▲ ここまで事例カード -->
+
+<!-- ================= 5. 手順 ================= -->
+<h2 id="steps">5. 手順</h2>
+<p><mark class="ph">〔この手順は誰がやるのか。このメモの中で実際にやったことと、読む人がこれからやることを分けて書く〕</mark></p>
+<ol class="steps">
+<li><strong><mark class="ph">〔手順1のタイトル〕</mark></strong>
+<p><mark class="ph">〔やること。1つの手順で1つの動作〕</mark></p></li>
+<li><strong><mark class="ph">〔手順2のタイトル〕</mark></strong>
+<p>AI に頼むなら、こう頼むと早い：</p>
+<pre><code><mark class="ph">〔AIへの頼み方をそのまま貼る。鍵・パスワード・個人情報は入れない〕</mark></code></pre></li>
+<li><strong><mark class="ph">〔手順3のタイトル〕</mark></strong>
+<div class="ask"><b>聞かれたら（例）</b><mark class="ph">〔画面で聞かれる項目と、答え方の例〕</mark></div></li>
+</ol>
+
+<!-- ================= 6. つまずきポイント ================= -->
+<h2 id="trap">6. つまずきポイント</h2>
+<div class="box danger"><h4><mark class="ph">〔やると困ること（赤）〕</mark></h4><p><mark class="ph">〔理由と、代わりにすること〕</mark></p></div>
+<div class="box warn"><h4><mark class="ph">〔勘違いしやすいこと（黄）〕</mark></h4><p><mark class="ph">〔正しくは〕</mark></p></div>
+<div class="box good"><h4>結論：<mark class="ph">〔おすすめの動き方（緑）〕</mark></h4><p><mark class="ph">〔理由〕</mark></p></div>
+
+<!-- ================= 7. 調べきれなかったこと ================= -->
+<h2 id="unknown">7. 調べきれなかったこと・未確認の点</h2>
+<!-- 必ず書く。「なし」と書けるのは、本当に全部開いて確かめたときだけ -->
+<ul>
+<li><mark class="ph">〔開いていないページ・見ていない動画や画像〕</mark></li>
+<li><mark class="ph">〔どこにも公開されていない情報（「不明」と書く）〕</mark></li>
+<li><mark class="ph">〔他人の説明をそのまま紹介しただけで、原文を読んでいないこと〕</mark></li>
+</ul>
+<div class="box">
+<p class="verdict">全体の確かさ：<span class="badge part">一部未確認</span></p>
+<p><mark class="ph">〔この判定にした理由を2〜3行で〕</mark></p>
+</div>
+
+<footer>
+<p>調べた日：<mark class="ph">YYYY-MM-DD</mark>（日本時間）。数字は<mark class="ph">〔取得した時間帯〕</mark>のもの。<br>
+動いた Bot・ツール：<mark class="ph">〔作業した AI やツールの名前〕</mark>。かかった費用：<mark class="ph">〔金額。分からなければ「不明」〕</mark>。</p>
+</footer>
+</main>
+</body>
+</html>
